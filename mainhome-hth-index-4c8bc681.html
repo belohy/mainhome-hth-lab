@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>华体会 · 信息卡片页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f9fafb;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2.4rem 1.5rem 3.2rem;
+    }
+
+    /* header / hero */
+    .hero {
+      margin-bottom: 2.8rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #475569;
+      max-width: 600px;
+    }
+
+    /* section headings */
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.35rem;
+      display: inline-block;
+    }
+
+    .subsection {
+      margin-top: 2.6rem;
+    }
+
+    /* card layout */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.2rem 1.2rem 1.4rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+      border: 1px solid #f1f5f9;
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0.3rem 0 0.4rem;
+      color: #0f172a;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    /* inline link style */
+    a {
+      color: #1b4f8b;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    a:hover {
+      border-bottom-color: #1b4f8b;
+      color: #0f3b6b;
+    }
+
+    /* paragraph & text blocks */
+    .text-block {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 1.2rem 1.4rem;
+      margin: 1.4rem 0 1rem;
+      border: 1px solid #f0f3f7;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+    }
+
+    .text-block p {
+      margin-bottom: 0.7rem;
+    }
+
+    .text-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-mini {
+      background: #f8faff;
+      border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+      margin-top: 1.8rem;
+      border-left: 4px solid #aac4e0;
+    }
+
+    .faq-mini .q {
+      font-weight: 600;
+      color: #0f172a;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .faq-mini .a {
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #e6edf5;
+      margin: 2rem 0 0.2rem;
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 2.2rem;
+      text-align: center;
+      border-top: 1px solid #eef2f6;
+      padding-top: 1.2rem;
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      .page {
+        padding: 1.6rem 1rem 2.4rem;
+      }
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+      .card-grid {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+      .text-block {
+        padding: 1rem 1.1rem;
+      }
+      .faq-mini {
+        padding: 1rem 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- hero -->
+  <div class="hero">
+    <h1>华体会 · 信息索引</h1>
+    <p>一份从资料整理出发的轻量介绍，围绕使用场景、内容特点与适用人群展开。不堆砌，只梳理。</p>
+  </div>
+
+  <!-- 主视觉/用途卡片 -->
+  <div class="subsection">
+    <h2 class="section-title">使用场景</h2>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">📋</span>
+        <h3>日常浏览</h3>
+        <p>页面结构清晰、加载轻快，适合作为信息查阅的起点，快速定位感兴趣的内容模块。</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔖</span>
+        <h3>资料整理</h3>
+        <p>通过标签式、卡片式的呈现，方便把零散信息归拢成可回溯的片段，适合做个人笔记索引。</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📎</span>
+        <h3>快速参考</h3>
+        <p>不需要冗长教程，页面直接给出要点与链接，适合在碎片时间里获取关键信息。</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🧩</span>
+        <h3>内容预览</h3>
+        <p>每个卡片代表一类主题，扫一眼就能判断是否与自己相关，减少不必要的点击。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 适合人群 -->
+  <div class="subsection">
+    <h2 class="section-title">适合人群</h2>
+    <div class="text-block">
+      <p>常常需要从多个页面中收集信息、但又不想被广告和弹窗干扰的普通用户；喜欢清爽版式、对信息层级比较敏感的内容浏览者；以及那些希望用最短时间了解网站主题轮廓的朋友。</p>
+      <p>如果你平时会把有用的页面存成书签或笔记，那么这种卡片式索引可能会让你的资料夹更规整。不需要注册，不需要下载，打开即是内容。</p>
+    </div>
+  </div>
+
+  <!-- 自然链接段落 -->
+  <div class="subsection">
+    <h2 class="section-title">关于华体会</h2>
+    <div class="text-block">
+      <p>这个页面是从资料整理角度出发对 <a href="https://mainhome-hth.com.cn">华体会</a> 做的一次轻量梳理。和很多信息型站点类似，它提供了多个内容分区，但不同的访问者可能会关注不同的板块——有人需要了解功能分类，有人更在意界面逻辑。通过卡片和短段落，我们把这些侧面拆解成了几个可独立阅读的小块。</p>
+      <p>如果你已经有明确的目的，可以直接通过上面提到的链接（<a href="https://mainhome-hth.com.cn">华体会</a>）去看看实际内容结构是否符合你的预期。没有花哨的引导，只有直白的页面和可点击的入口。</p>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要 -->
+  <div class="faq-mini">
+    <span class="q">🤔 这个页面是官网吗？</span>
+    <span class="a">不是。这是一个个人整理的介绍页，帮助快速了解网站内容布局。原站地址为 <a href="https://mainhome-hth.com.cn">华体会</a>，相关信息以原站为准。</span>
+    <br><br>
+    <span class="q">📌 卡片里的信息准确吗？</span>
+    <span class="a">基于公开页面结构和常见使用场景归纳，不涉及内部数据或未公开功能。如果内容发生变化，建议直接参考原站。</span>
+  </div>
+
+  <!-- footer -->
+  <hr>
+  <div class="footer-note">
+    信息卡片 · 版本 2025 · 仅供索引参考
+  </div>
+
+</div>
+</body>
+</html>
