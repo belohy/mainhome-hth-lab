@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>知识库 · 炸金花游戏 | 规则速查与对照</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #fae3c6 0%, #f5d5b0 40%, #ecd0a3 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1.2rem 3.5rem;
+      color: #2d281f;
+      line-height: 1.6;
+    }
+
+    .page-container {
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    /* 主卡片容器 — 目录式布局 */
+    .knowledge-card {
+      background: #fffbf5;
+      border-radius: 40px 40px 28px 28px;
+      box-shadow: 0 12px 32px rgba(105, 65, 30, 0.15), 0 2px 6px rgba(0,0,0,0.03);
+      padding: 2.5rem 2.2rem;
+      transition: box-shadow 0.25s;
+    }
+
+    @media (min-width: 640px) {
+      .knowledge-card {
+        padding: 3rem 3.2rem;
+      }
+    }
+
+    /* 头部 / hero */
+    .hero-section {
+      margin-bottom: 2.4rem;
+      border-bottom: 1px dashed #e6d6c0;
+      padding-bottom: 1.6rem;
+    }
+
+    .hero-section h1 {
+      font-size: 2.1rem;
+      font-weight: 580;
+      letter-spacing: -0.01em;
+      background: linear-gradient(130deg, #a46d3b, #c68a53);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.3rem;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: #7e6b57;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
+    }
+    .subhead span {
+      background: #f1e8dd;
+      padding: 0.15rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #5b4b3a;
+    }
+
+    /* 目录表格风格网格 */
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.2rem;
+      margin: 1.6rem 0 2rem;
+    }
+
+    .index-item {
+      background: #f7efe7;
+      border-radius: 60px;
+      padding: 0.75rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 480;
+      color: #3d3226;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.1s;
+      border: 1px solid transparent;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .index-item:hover {
+      background: #e4d3c1;
+      border-color: #d6b99a;
+      transform: scale(1.01);
+    }
+
+    /* 说明 / 对照区域 */
+    .two-col-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+      margin: 2.2rem 0;
+    }
+    @media (min-width: 720px) {
+      .two-col-layout {
+        flex-direction: row;
+      }
+      .col-left {
+        flex: 2;
+      }
+      .col-right {
+        flex: 1.4;
+      }
+    }
+
+    .section-block {
+      margin-bottom: 1.8rem;
+    }
+    .section-block h2 {
+      font-size: 1.25rem;
+      font-weight: 550;
+      color: #5a402b;
+      border-left: 6px solid #c88f5e;
+      padding-left: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-block p {
+      margin-bottom: 0.9rem;
+      color: #3d352b;
+    }
+
+    .insight-list {
+      list-style: none;
+      padding: 0;
+    }
+    .insight-list li {
+      padding: 0.5rem 0 0.5rem 1.6rem;
+      position: relative;
+      font-size: 0.96rem;
+      border-bottom: 1px dashed #efe5da;
+    }
+    .insight-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0.1rem;
+      color: #b27d52;
+      font-size: 1.1rem;
+    }
+
+    /* 提示区 与 相关信息 */
+    .notice-area {
+      background: #f4ece2;
+      border-radius: 28px;
+      padding: 1.3rem 1.6rem;
+      margin: 2rem 0 1.6rem;
+      border: 1px solid #dfcfbc;
+    }
+
+    .related-section {
+      margin: 2rem 0 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      background: #fcf7f0;
+      border-radius: 28px;
+      padding: 1.3rem 1.8rem;
+      border: 1px solid #ede1d3;
+    }
+
+    .related-item {
+      background: transparent;
+      padding: 0.2rem 0;
+      font-size: 0.95rem;
+      border-radius: 0;
+      color: #3d3226;
+    }
+    .related-item strong {
+      font-weight: 550;
+      color: #7b5b3f;
+    }
+
+    /* 圆角按钮感链接 (嵌入句子) */
+    .inline-link {
+      color: #9a643a;
+      text-decoration: none;
+      font-weight: 500;
+      background: #f1e4d7;
+      padding: 0.1rem 0.7rem;
+      border-radius: 40px;
+      transition: background 0.15s;
+      white-space: nowrap;
+      border: 1px solid #ddcabb;
+    }
+    .inline-link:hover {
+      background: #ddcaba;
+      border-color: #b6916f;
+    }
+
+    /* FAQ 摘要 */
+    .faq-mini {
+      background: #faf5ed;
+      border-radius: 24px;
+      padding: 0.8rem 1.4rem 1.2rem;
+      margin-top: 1.4rem;
+    }
+    .faq-mini details {
+      margin: 0.5rem 0;
+    }
+    .faq-mini summary {
+      font-weight: 490;
+      cursor: pointer;
+      color: #4f3d2c;
+      padding: 0.35rem 0;
+    }
+    .faq-mini summary::-webkit-details-marker {
+      color: #b88658;
+    }
+    .faq-mini p {
+      font-size: 0.92rem;
+      padding-left: 0.6rem;
+      border-left: 2px solid #dcc4ae;
+      margin: 0.3rem 0 0.7rem 0.4rem;
+    }
+
+    /* 响应式微调 */
+    @media (max-width: 480px) {
+      .knowledge-card {
+        padding: 1.6rem 1.2rem;
+      }
+      .hero-section h1 {
+        font-size: 1.7rem;
+      }
+      .index-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+      }
+    }
+
+    .foot-note {
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      color: #7c6a58;
+      text-align: center;
+      border-top: 1px solid #e2d3c2;
+      padding-top: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="knowledge-card">
+
+      <!-- hero 与 目录感 -->
+      <div class="hero-section">
+        <h1>📖 炸金花 · 知识对照库</h1>
+        <div class="subhead">
+          <span>规则速查</span>
+          <span>牌型词典</span>
+          <span>胜负判定</span>
+          <span>常见变体</span>
+        </div>
+      </div>
+
+      <!-- 目录网格（视觉索引） -->
+      <div class="index-grid">
+        <span class="index-item">📌 牌型强度顺序</span>
+        <span class="index-item">🃏 豹子 · 同花顺</span>
+        <span class="index-item">🔹 同花 · 顺子</span>
+        <span class="index-item">⚖️ 对子 · 散牌</span>
+        <span class="index-item">📊 概率速查表</span>
+        <span class="index-item">🔄 比牌与加注</span>
+        <span class="index-item">📘 术语对照</span>
+        <span class="index-item">🧩 延伸阅读</span>
+      </div>
+
+      <!-- 对照区：日常查询方向 -->
+      <div class="two-col-layout">
+        <div class="col-left">
+          <div class="section-block">
+            <h2>🔍 常用对照 · 牌型一览</h2>
+            <p>炸金花使用一副扑克（除去大小王），每人三张。从高到低：<strong>豹子 &gt; 同花顺 &gt; 同花 &gt; 顺子 &gt; 对子 &gt; 散牌</strong>。特殊组合「235」可克制豹子（部分规则沿用）。</p>
+            <ul class="insight-list">
+              <li><strong>豹子</strong>：三张相同点（AAA最大，222最小）</li>
+              <li><strong>同花顺</strong>：同花色且三张连续（AKQ最大，A23最小）</li>
+              <li><strong>同花</strong>：同花色但不连续（比最大牌点）</li>
+              <li><strong>顺子</strong>：不同花色连续（A32为最小顺子）</li>
+              <li><strong>对子</strong>：两张相同（先比对子，再比单张）</li>
+              <li><strong>散牌</strong>：高牌点决定胜负</li>
+            </ul>
+          </div>
+
+          <div class="section-block">
+            <h2>📋 常见查询场景</h2>
+            <p>不论是在牌局中快速确认强弱，还是推演不同规则下的输赢，一份清晰对照都能节省时间。许多玩家习惯将 <a href="https://china-goldenflower.com" class="inline-link">炸金花游戏</a> 的牌型表保存在手边，便于复盘或教学。针对“同花 vs 顺子谁大”“A23是否最小顺”等日常提问，本站知识页持续补充细则。</p>
+          </div>
+        </div>
+
+        <div class="col-right">
+          <div class="section-block">
+            <h2>📎 概率速览</h2>
+            <ul class="insight-list" style="margin-bottom:1.2rem;">
+              <li>豹子出现概率 ≈ 0.24%</li>
+              <li>同花顺 ≈ 0.22%</li>
+              <li>同花 ≈ 5.0%</li>
+              <li>顺子 ≈ 3.3%</li>
+              <li>对子 ≈ 16.9%</li>
+              <li>散牌 ≈ 74.3%</li>
+            </ul>
+            <p style="font-size:0.9rem; color:#5e5040;">（基于随机三张，不计花色重复）</p>
+          </div>
+
+          <div class="section-block">
+            <h2>🧭 延伸阅读</h2>
+            <p>不同地区对「235」规则、比牌轮次、下注上限存在差异。建议对照具体房规或平台说明，理解本地化变体。另一常用参考是 <strong>“闷牌/看牌”</strong> 策略影响，但本文档仅做知识索引，不涉及策略建议。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 提示区 -->
+      <div class="notice-area">
+        <p style="font-weight: 500; margin-bottom: 0.4rem;">💡 提示</p>
+        <p>本页为知识对照入口，不提供实时对局或博彩服务。所有内容基于标准扑克规则整理，部分变体请以具体平台或当地规则为准。如需了解完整玩法与互动，可参考 <a href="https://china-goldenflower.com" class="inline-link">炸金花游戏</a> 的规则说明区。</p>
+      </div>
+
+      <!-- 相关信息区 (卡片式) -->
+      <div class="related-section">
+        <div class="related-item"><strong>📅 更新记录</strong> 2025-03 · 牌型对照表增补</div>
+        <div class="related-item"><strong>📌 相关条目</strong> 底池计算 · 比牌顺序 · 术语对照</div>
+        <div class="related-item"><strong>🔗 推荐索引</strong> 炸金花游戏 · 牌型概率 · 常见变体</div>
+      </div>
+
+      <!-- FAQ 摘要 (简短) -->
+      <div class="faq-mini">
+        <p style="font-weight: 500; margin-bottom: 0.4rem;">❓ 经常被问到</p>
+        <details>
+          <summary>同花大还是顺子大？</summary>
+          <p>标准规则中同花大于顺子（概率更小）。但个别变体（如“喜钱”玩法）可能有不同排序，请以当前局规则为准。</p>
+        </details>
+        <details>
+          <summary>A23 是顺子吗？算最小还是最大？</summary>
+          <p>A23 属于顺子，且是顺子中最小的组合（A作1使用）。AKQ 为最大顺子。部分玩法中 A23 可特殊对抗豹子。</p>
+        </details>
+        <details>
+          <summary>哪里可以查阅完整规则？</summary>
+          <p>可以通过 <a href="https://china-goldenflower.com" class="inline-link">炸金花游戏</a> 的知识页面获取牌型图解与详细说明，内容保持定期核校。</p>
+        </details>
+      </div>
+
+      <div class="foot-note">
+        对照信息仅供参考 · 始终以具体对局规则为最终依据
+      </div>
+    </div>
+  </div>
+</body>
+</html>
