@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>炸金花游戏 · 资料索引与说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fee9d6 0%, #fbd5b5 45%, #f8c4a2 100%);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+    .card {
+      max-width: 780px;
+      width: 100%;
+      background: rgba(255, 252, 248, 0.92);
+      backdrop-filter: blur(2px);
+      border-radius: 36px;
+      padding: 2.6rem 2.8rem;
+      box-shadow: 0 20px 40px -12px rgba(140, 80, 40, 0.25);
+      transition: box-shadow 0.3s;
+    }
+    .card:hover {
+      box-shadow: 0 28px 52px -16px rgba(120, 60, 25, 0.30);
+    }
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      background: linear-gradient(130deg, #9c5d34, #c47a4e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.4rem;
+      line-height: 1.2;
+    }
+    .hero .sub {
+      font-size: 1rem;
+      color: #8d6b4c;
+      letter-spacing: 0.02em;
+      border-left: 3px solid #dc9f73;
+      padding-left: 0.9rem;
+      margin-top: 0.3rem;
+      font-weight: 380;
+    }
+    .intro {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #3b2b1f;
+      margin-bottom: 1.6rem;
+    }
+    .intro strong {
+      font-weight: 560;
+      color: #a15f34;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 1.8rem;
+      margin: 1.8rem 0 2rem;
+    }
+    .feature-item {
+      background: #fcf6ed;
+      border-radius: 24px;
+      padding: 1.2rem 1.4rem;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .feature-item:hover {
+      background: #f8ede0;
+      transform: translateY(-2px);
+    }
+    .feature-item h3 {
+      font-size: 1.1rem;
+      font-weight: 550;
+      color: #7f502f;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.01em;
+    }
+    .feature-item p {
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #4c3827;
+    }
+    .usage-note {
+      background: #f8eee2;
+      border-radius: 28px;
+      padding: 1.2rem 1.6rem;
+      margin: 1.6rem 0 1.8rem;
+    }
+    .usage-note p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #3d2d1e;
+    }
+    .usage-note span.tag {
+      display: inline-block;
+      background: #e1c1a6;
+      color: #412e1c;
+      font-weight: 500;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      margin-right: 0.3rem;
+      letter-spacing: 0.02em;
+    }
+    .faq-mini {
+      margin: 2rem 0 1.4rem;
+    }
+    .faq-mini details {
+      border-bottom: 1px solid #e4cfba;
+      padding: 0.8rem 0;
+    }
+    .faq-mini details:first-of-type {
+      border-top: 1px solid #e4cfba;
+    }
+    .faq-mini summary {
+      font-weight: 490;
+      color: #794f31;
+      cursor: pointer;
+      padding: 0.2rem 0;
+      font-size: 1rem;
+    }
+    .faq-mini summary::marker {
+      color: #c2855b;
+    }
+    .faq-mini details p {
+      margin-top: 0.5rem;
+      padding-left: 0.2rem;
+      color: #4e3a2a;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .link-sentence {
+      font-size: 1.05rem;
+      color: #3e2b1a;
+      background: #f5eadc;
+      padding: 0.9rem 1.4rem;
+      border-radius: 80px;
+      display: inline-block;
+      margin: 0.8rem 0 0.2rem;
+      line-height: 1.5;
+      box-shadow: 0 2px 6px rgba(120, 70, 30, 0.06);
+    }
+    .link-sentence a {
+      color: #a15f34;
+      text-decoration: none;
+      font-weight: 540;
+      border-bottom: 1.5px solid #e2bc9a;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .link-sentence a:hover {
+      border-bottom-color: #b87241;
+      color: #814a23;
+    }
+    .disclaimer {
+      margin-top: 2rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed #d6bc9f;
+      font-size: 0.82rem;
+      color: #846e57;
+      line-height: 1.5;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .disclaimer span {
+      opacity: 0.85;
+    }
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      .card { padding: 1.8rem 1.4rem; border-radius: 28px; }
+      .hero h1 { font-size: 2rem; }
+      .feature-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .feature-item { padding: 0.9rem 1.1rem; }
+      .link-sentence { font-size: 0.95rem; padding: 0.7rem 1rem; }
+      .faq-mini details p { font-size: 0.9rem; }
+    }
+    @media (max-width: 420px) {
+      .hero h1 { font-size: 1.7rem; }
+      .card { padding: 1.4rem 1rem; }
+      .disclaimer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hero">
+      <h1>炸金花 · 整理与索引</h1>
+      <div class="sub">从规则脉络到场景建议 · 一份克制的资料说明</div>
+    </div>
+
+    <div class="intro">
+      <p>炸金花，民间也称“扎金花”或“赢三张”，是一种以三张手牌组合比大小的传统纸牌游戏。这里并非教学站，而是一个围绕<strong>炸金花游戏</strong>的轻量资料归档——整理了常见规则变体、术语对照以及不同场合下的适用建议。所有信息均来自公开资料整理，不做任何胜负担保。</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-item">
+        <h3>📋 规则摘要</h3>
+        <p>两到多人参与，每人发三张暗牌，通过比大小（豹子 &gt; 同花顺 &gt; 金花 &gt; 顺子 &gt; 对子 &gt; 散牌）决定赢家。包含“闷牌”“比牌”等流程，不同地区存在细微差异。</p>
+      </div>
+      <div class="feature-item">
+        <h3>📌 亮点与变体</h3>
+        <p>部分玩法加入“喜钱”“踢牌”或“轮注”规则，让策略更丰富；部分线上版本引入保险机制或限时思考，适合不同节奏偏好的玩家。</p>
+      </div>
+      <div class="feature-item">
+        <h3>🧩 使用建议</h3>
+        <p>娱乐为主，建议提前约定规则（如是否允许“235吃豹子”）。线下局留意筹码上限，线上对局注意平台声明与防沉迷设置。</p>
+      </div>
+      <div class="feature-item">
+        <h3>🔍 信息索引</h3>
+        <p>牌型概率、常见术语（如“拖拉机”“单张”）、庄家轮换方式均可通过关键词检索到对应说明，本页仅作导航式汇总。</p>
+      </div>
+    </div>
+
+    <div class="usage-note">
+      <p><span class="tag">场景</span> 朋友聚会、团建破冰、线上休闲均适合，但不宜投入实质财物或沉迷；若对规则有疑问，建议先以虚拟筹码试玩熟悉流程。另外，部分平台会提供<a href="https://go-goldenflower.com" style="color:#a15f34; text-decoration:underline; font-weight:500;">炸金花游戏</a>的规则图解与常见问题归档，可作为补充参考。</p>
+    </div>
+
+    <div class="faq-mini">
+      <details>
+        <summary>FAQ 摘要：豹子与同花顺谁大？</summary>
+        <p>通常豹子（三张相同点数）最大，其次同花顺（同花色且连续点数），再后是金花、顺子、对子、散牌。但部分地区允许“235散牌杀豹子”，属于特殊约定，需开局前确认。</p>
+      </details>
+      <details>
+        <summary>FAQ 摘要：闷牌与看牌的区别？</summary>
+        <p>闷牌指不看自己手牌直接下注，看牌指查看手牌后下注。闷牌的下注额通常更低，但心理博弈更重，两者策略完全不同。</p>
+      </details>
+      <details>
+        <summary>FAQ 摘要：线上版本如何选择？</summary>
+        <p>建议选择界面清晰、明确标注“不含现金赌博”或“虚拟币娱乐”的平台，并留意其隐私与年龄限制说明。</p>
+      </details>
+    </div>
+
+    <div class="link-sentence">
+      若想查阅更完整的术语对比与规则整理，可参考 <a href="https://go-goldenflower.com">炸金花游戏</a> 中的资料页面，内容保持定期核对。
+    </div>
+
+    <div class="disclaimer">
+      <span>📄 本页仅为信息索引，不构成任何策略推荐或诱导。</span>
+      <span>⏳ 内容仅供参考，请理性判断。</span>
+    </div>
+  </div>
+</body>
+</html>
